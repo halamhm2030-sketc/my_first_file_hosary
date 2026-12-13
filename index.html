@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e50914">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="حُصَري للتجارة">
+  <!-- OG_META_SLOT -->
+  <title>حُصَري للتجارة — عالم زينة وإكسسوارات السيارات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <!-- Dynamic Top Announcement Bar -->
+  <div id="announceBar" class="announce-bar">
+    شحن سريع لجميع المحافظات السورية • الدفع عبر شام كاش أو بمركزنا
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand">
+        <div class="brand-logo" id="brandIcon"></div>
+        <div>
+          <div class="brand-title font-display"><span id="storeNameMain">حصري</span> <span style="color:var(--red);" id="storeNameAccent">للتجارة</span></div>
+          <div class="brand-sub" id="storeSubtitle">اكسسوارات وتجهيزات السيارات</div>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#hero" class="active">الرئيسية</a>
+        <a href="#newArrivalsWrap" style="color:#ff6b72;">🔥 وصل حديثاً</a>
+        <a href="#catalogSection">كافة الأصناف</a>
+        <a href="javascript:void(0)" onclick="openTrackModal()">تتبع طلبك</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="currency-pill" role="group" aria-label="اختيار العملة">
+          <button id="btnUSD" class="active" onclick="setCurrency('USD')">USD $</button>
+          <button id="btnSYP" onclick="setCurrency('SYP')">ل.س SYP</button>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="openTrackModal()" title="تتبع حالة طلبك">
+          📦 تتبع طلب
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Toast Container (Real-Time New Arrivals Alert) -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero">
+    <div class="container hero-inner">
+      <div class="hero-badge">
+        <span class="pulse-dot"></span>
+        <span>عالم زينة السيارات • جملة ومفرّق • دمشق – الحلبوني – سوق زينة السيارات</span>
+      </div>
+
+      <h1 class="hero-title font-display">
+        حُصَري للتجارة<br>
+        <span class="grad-red">كل ما يلزم سيارتك من الأناقة والفخامة بمكان واحد</span>
+      </h1>
+
+      <p class="hero-desc">
+        تشكيلة متجددة من أحدث إكسسوارات وتجهيزات السيارات كما تتابعونها على صفحتنا الرسمية، مع توصيل داخل دمشق وشحن لكافة المحافظات السورية.
+      </p>
+
+      <div class="hero-cta">
+        <a href="#newArrivalsWrap" class="btn btn-red">
+          🔥 أحدث منشورات وأصناف المحل
+        </a>
+        <a href="https://www.instagram.com/hosary.trading" target="_blank" rel="noopener" class="btn btn-ghost">
+          📸 صفحتنا على إنستغرام @hosary.trading
+        </a>
+        <a id="directWaBtn" href="https://wa.me/963953468108" target="_blank" rel="noopener" class="btn btn-ghost">
+          💬 واتساب مباشر: 0953468108
+        </a>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num font-display" style="color:var(--red);">+20,000</div>
+          <div class="stat-label">زبون يثق بخدماتنا</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num font-display">100%</div>
+          <div class="stat-label">إكسسوارات أصلية مضمونة</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num font-display" style="color:var(--red);">14 محافظة</div>
+          <div class="stat-label">شحن سريع وآمن</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num font-display" id="rateDisplayStat">15,000 ل.س</div>
+          <div class="stat-label">سعر الصرف المعتمد حالياً</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- ==========================================
+         AUTOMATIC NEW ARRIVALS SECTION ("وصل حديثاً للمحل")
+         ========================================== -->
+    <section id="newArrivalsWrap" class="new-arrivals-section" style="display:none;">
+      <div class="section-head">
+        <div>
+          <div style="display:flex; align-items:center; gap:0.55rem; margin-bottom:0.3rem;">
+            <span class="new-tag-pill">🔥 وصل حديثاً للمحل</span>
+            <span style="font-size:0.8rem; color:var(--muted);" id="newArrivalsCountLabel">تحديث تلقائي مباشر</span>
+          </div>
+          <h2 class="font-display" style="font-size:1.45rem; font-weight:900;">أحدث الأصناف التي وصلت إلى مركز حصري</h2>
+        </div>
+        <a href="#catalogSection" class="btn btn-ghost btn-sm">تصفح كل الأقسام ↓</a>
+      </div>
+
+      <div id="newArrivalsGrid" class="new-rail"></div>
+    </section>
+
+    <!-- ==========================================
+         MAIN STORE CATALOG WITH SEARCH, FILTERS & PAGINATION
+         ========================================== -->
+    <section id="catalogSection" style="padding-top:1rem;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:0.6rem;">
+        <div>
+          <h2 class="font-display" style="font-size:1.6rem; font-weight:900;">كتالوج إكسسوارات السيارات</h2>
+          <p style="color:var(--muted); font-size:0.92rem;">اختر اللون والكمية المناسبة ثم أضف المنتج إلى سلتك — المخزون محدّث لحظياً</p>
+        </div>
+        <div style="font-size:0.86rem; color:var(--muted);" id="catalogCountText">جاري التحميل...</div>
+      </div>
+
+      <div class="catalog-toolbar">
+        <div class="search-sort-row">
+          <div class="search-box">
+            <span class="search-icon" id="searchIconSlot"></span>
+            <input id="searchInput" type="search" placeholder="ابحث عن صنف (مثال: فرش، شاحن، إضاءة LED، داش كام...)" oninput="onSearchInput(this.value)">
+          </div>
+
+          <select id="sortSelect" class="select-input" onchange="onSortChange(this.value)">
+            <option value="newest">الأحدث وصولاً للمحل</option>
+            <option value="popular">الأكثر مبيعاً وطلباً</option>
+            <option value="price_asc">السعر: من الأقل للأعلى</option>
+            <option value="price_desc">السعر: من الأعلى للأقل</option>
+          </select>
+        </div>
+
+        <div id="categoryTabs" class="category-tabs"></div>
+      </div>
+
+      <div id="productGrid" class="product-grid"></div>
+
+      <div id="emptyCatalog" style="display:none; text-align:center; padding:3rem 1rem; color:var(--muted);">
+        لا توجد أصناف مطابقة لبحثك حالياً — جرب تغيير كلمة البحث أو القسم.
+      </div>
+
+      <div id="paginationBar" class="pagination-bar"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+      <div>
+        <strong class="font-display" style="color:#fff; font-size:1rem;">حُصَري للتجارة — عالم زينة وإكسسوارات السيارات (جملة ومفرّق)</strong>
+        <p style="margin-top:0.25rem;">📍 دمشق – الحلبوني – سوق زينة السيارات، مقابل دوار الفحامة أو البحرة • 📞 0953468108</p>
+      </div>
+      <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+        <a href="https://www.instagram.com/hosary.trading" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">📸 @hosary.trading</a>
+        <button class="btn btn-ghost btn-sm" onclick="openTrackModal()">📦 تتبع طلبك</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full-Resolution Product Image & Description Modal -->
+  <div id="imagePreviewModal" class="modal-backdrop" onclick="if(event.target===this) closeImagePreview()">
+    <div class="modal-panel" style="max-width:620px;">
+      <div class="modal-header">
+        <h3 id="previewTitle" class="font-display" style="font-size:1.1rem; font-weight:900;">معاينة الصنف</h3>
+        <button onclick="closeImagePreview()" style="font-size:1.25rem; font-weight:900;">✕</button>
+      </div>
+      <div class="modal-body" style="text-align:center;">
+        <div style="background:#fff; border-radius:12px; overflow:hidden; max-height:420px; display:flex; align-items:center; justify-content:center; margin-bottom:1rem;">
+          <img id="previewImg" src="" alt="" style="max-width:100%; max-height:420px; object-fit:contain;">
+        </div>
+        <p id="previewDesc" style="color:#d4d4dc; font-size:0.95rem; text-align:right; margin-bottom:1rem;"></p>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+          <span id="previewPrice" class="font-display" style="font-size:1.35rem; font-weight:900; color:#ff333d;"></span>
+          <div style="display:flex; gap:0.5rem;">
+            <button id="previewShareBtn" type="button" class="btn btn-ghost btn-sm">🔗 نسخ رابط المنتج</button>
+            <button id="previewAddBtn" type="button" class="btn btn-red">إضافة للسلة</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Shopping Cart FAB -->
+  <button id="cartFab" class="cart-fab" onclick="openCart()">
+    <span id="cartFabIcon"></span>
+    <span>سلة المشتريات</span>
+    <span id="cartCount" class="cart-badge">0</span>
+  </button>
+
+  <!-- Shopping Cart & Checkout Modal -->
+  <div id="cartModal" class="modal-backdrop" onclick="if(event.target===this) closeCart()">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 class="font-display" style="font-size:1.18rem; font-weight:900;">🛒 سلة المشتريات وتأكيد الطلب</h3>
+        <button onclick="closeCart()" id="closeCartIcon" style="padding:4px;"></button>
+      </div>
+
+      <div class="modal-body">
+        <!-- View 1: Cart + Checkout Form -->
+        <div id="cartCheckoutView">
+          <div id="cartItemsList" style="display:flex; flex-direction:column; gap:0.65rem;"></div>
+          <div id="cartEmptyMsg" style="text-align:center; padding:2rem 0; color:var(--muted);">
+            سلتك فارغة حالياً — أضف أصنافك المفضلة من المتجر
+          </div>
+
+          <div id="cartSummaryBlock" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin:1rem 0; padding-top:0.9rem; border-top:1px solid var(--line); font-weight:900; font-size:1.12rem;">
+              <span>المجموع الكلي</span>
+              <span id="cartTotalDisplay" style="color:#ff333d;">$0.00</span>
+            </div>
+
+            <form id="checkoutForm" onsubmit="submitOrder(event)">
+              <div class="form-group">
+                <label class="form-label">الاسم الكامل *</label>
+                <input id="custName" type="text" required class="form-input" placeholder="مثال: أحمد الخليل">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">رقم الهاتف / واتساب *</label>
+                <input id="custPhone" type="tel" required class="form-input" placeholder="09xxxxxxxx">
+              </div>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.65rem;">
+                <div class="form-group">
+                  <label class="form-label">المحافظة *</label>
+                  <select id="custGov" required class="form-input">
+                    <option value="">اختر المحافظة</option>
+                    <option>دمشق</option><option>ريف دمشق</option><option>حلب</option>
+                    <option>حمص</option><option>حماة</option><option>اللاذقية</option>
+                    <option>طرطوس</option><option>إدلب</option><option>درعا</option>
+                    <option>السويداء</option><option>القنيطرة</option><option>دير الزور</option>
+                    <option>الحسكة</option><option>الرقة</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">العنوان التفصيلي / المنطقة</label>
+                  <input id="custAddress" type="text" class="form-input" placeholder="مثال: المزة - قرب الساحة">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">طريقة الدفع *</label>
+                <div class="radio-cards">
+                  <label class="radio-card">
+                    <input type="radio" name="payMethod" value="شام كاش" checked>
+                    <span>💳 شام كاش</span>
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="payMethod" value="الدفع عند مركز حصري">
+                    <span>🏪 دفع بالمركز / عند الاستلام</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">ملاحظات إضافية (موديل السيارة أو وقت التوصيل)</label>
+                <input id="custNotes" type="text" class="form-input" placeholder="اختياري — مثال: كيا سيراتو 2020">
+              </div>
+
+              <div id="checkoutError" style="display:none; color:#f87171; font-size:0.86rem; margin-bottom:0.7rem; font-weight:700;"></div>
+
+              <button id="submitOrderBtn" type="submit" class="btn btn-red" style="width:100%; padding:0.85rem; font-size:1rem;">
+                ✅ تسجيل الطلب وإرساله عبر واتساب
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- View 2: Order Confirmed Receipt -->
+        <div id="orderSuccessView" style="display:none; text-align:center; padding:0.75rem 0;">
+          <div style="width:60px; height:60px; border-radius:50%; background:rgba(24,183,108,0.2); color:#4ade80; display:flex; align-items:center; justify-content:center; margin:0 auto 0.9rem; font-size:1.8rem;">✓</div>
+          <h4 class="font-display" style="font-size:1.3rem; font-weight:900; margin-bottom:0.35rem;">تم تسجيل طلبك بنجاح!</h4>
+          <p style="color:var(--muted); font-size:0.9rem; margin-bottom:0.9rem;">تم حفظ طلبك في نظام المتجر وحجز القطع لك من المخزون.</p>
+
+          <div style="background:#121215; border:1px dashed var(--red); border-radius:12px; padding:0.9rem; margin-bottom:1.1rem;">
+            <div style="font-size:0.8rem; color:var(--muted);">رقم الطلب الخاص بك للتتبع</div>
+            <div id="confirmedOrderCode" class="font-display" style="font-size:1.55rem; font-weight:900; color:#ff333d; letter-spacing:1px;">HSR-1001</div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:0.6rem;">
+            <a id="confirmedWaLink" href="#" target="_blank" rel="noopener" class="btn btn-green" style="width:100%; padding:0.8rem;">
+              💬 إرسال إشعار الطلب على واتساب المتجر
+            </a>
+            <button class="btn btn-ghost" style="width:100%;" onclick="resetOrderModal()">
+              العودة لمتابعة التسوق
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Tracking Modal -->
+  <div id="trackModal" class="modal-backdrop" onclick="if(event.target===this) closeTrackModal()">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 class="font-display" style="font-size:1.15rem; font-weight:900;">📦 تتبع حالة طلبك</h3>
+        <button onclick="closeTrackModal()" style="font-size:1.2rem; font-weight:900;">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="color:var(--muted); font-size:0.88rem; margin-bottom:0.85rem;">
+          أدخل رقم الطلب (مثال: <strong>HSR-1001</strong>) أو رقم هاتفك لمعرفة حالة تجهيز وشحن طلبك فوراً:
+        </p>
+        <form onsubmit="handleTrackOrder(event)" style="display:flex; gap:0.5rem; margin-bottom:1rem;">
+          <input id="trackQueryInput" type="text" required class="form-input" placeholder="مثال: HSR-1001 أو 0944123456">
+          <button type="submit" class="btn btn-red">بحث</button>
+        </form>
+        <div id="trackResults"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/icons.js"></script>
+  <script src="/store.js"></script>
+</body>
+</html>
